@@ -5,6 +5,8 @@ import 'providers/user_provider.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/student/student_dashboard.dart';
 import 'screens/admin/admin_scanner.dart';
+import 'screens/student/redemption_page.dart';
+import 'screens/student/history_page.dart';
 
 void main() {
   runApp(
@@ -28,8 +30,10 @@ class ECOHATApp extends StatelessWidget {
       initialRoute: '/',
       routes: {
         '/': (context) => LoginScreen(),
-        '/student': (context) => StudentDashboard(),
-        '/admin': (context) => AdminScanner(),
+        '/student': (context) => const StudentDashboard(),
+        '/admin': (context) => const AdminScanner(),
+        '/redemption': (context) => RedemptionPage(), // Use it here to clear the warning
+        '/history': (context) => const HistoryPage(),
       },
     );
   }

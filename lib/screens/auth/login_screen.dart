@@ -5,6 +5,8 @@ import '../../providers/user_provider.dart';
 class LoginScreen extends StatelessWidget {
   final TextEditingController _idController = TextEditingController();
 
+  LoginScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

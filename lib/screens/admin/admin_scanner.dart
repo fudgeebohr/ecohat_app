@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:provider/provider.dart'; // Fixes 'read' error
+import '../../providers/user_provider.dart'; // Fixes 'UserProvider' error
 
 class AdminScanner extends StatelessWidget {
   const AdminScanner({super.key});
@@ -24,21 +26,29 @@ class AdminScanner extends StatelessWidget {
   }
 
   void _confirmRedemption(BuildContext context, String code) {
+    // Split the QR data: [REDEEM, Pencil, 10, 123456789]
+    List<String> parts = code.split('|');
+    
+    if (parts.length < 3) return; // Not a valid PET-Pal QR
+
+    String itemName = parts[1];
+    int itemCost = int.parse(parts[2]);
+
     showDialog(
       context: context,
-      barrierDismissible: false, // Prevents closing without action
       builder: (context) => AlertDialog(
         title: const Text("Confirm Redemption"),
-        content: Text("Processing Ref: $code"),
+        content: Text("Give 1 $itemName to student?\nCost: $itemCost points"),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text("Cancel"),
-          ),
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text("Cancel")),
           ElevatedButton(
             onPressed: () {
-              // Later, we will add the logic to deduct points here
+              // Deduct points from the provider
+              context.read<UserProvider>().deductPoints(itemCost);
               Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text("Redemption Confirmed!")),
+              );
             },
             child: const Text("Confirm"),
           ),

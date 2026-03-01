@@ -4,6 +4,8 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../providers/user_provider.dart';
 
 class StudentDashboard extends StatelessWidget {
+  const StudentDashboard({super.key});
+
   @override
   Widget build(BuildContext context) {
     final user = context.watch<UserProvider>().currentUser;
@@ -17,8 +19,10 @@ class StudentDashboard extends StatelessWidget {
             Text("Current Points: ${user?.points}", style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
             const SizedBox(height: 20),
             ElevatedButton(
-              onPressed: () => _showRedemptionQR(context),
-              child: const Text("Redeem School Supplies"),
+              onPressed: () {
+                Navigator.pushNamed(context, '/redemption');
+              },
+              child: const Text("Redeem School Supplies"), // Make sure this 'child' exists
             ),
           ],
         ),

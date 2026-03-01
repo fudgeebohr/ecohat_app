@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ecohat_app/models/user_model.dart';
+import 'package:ecohat_app/models/transaction_model.dart';
 
 class UserProvider with ChangeNotifier {
   UserProfile? _currentUser;
@@ -13,6 +14,20 @@ class UserProvider with ChangeNotifier {
     } else {
       _currentUser = UserProfile(studentNumber: id, role: 'student', points: 150);
     }
+    notifyListeners();
+  }
+
+  final List<TransactionRecord> _history = [];
+
+  List<TransactionRecord> get history => _history;
+
+  void addTransaction(String name, int pts, String type) {
+    _history.insert(0, TransactionRecord(
+      itemName: name,
+      points: pts,
+      date: DateTime.now(),
+      type: type,
+    ));
     notifyListeners();
   }
 
